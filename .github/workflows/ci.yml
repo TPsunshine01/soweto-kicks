@@ -54,15 +54,17 @@ jobs:
           cache-dependency-path: soweto-sneaker-store/package-lock.json
       - run: npm ci
       - run: npm run build
-      - name: Debug Netlify secrets (no values shown)
-        run: |
-          if [ -z "$NETLIFY_SITE_ID" ]; then echo "❌ SITE ID MISSING"; else echo "✅ SITE ID present, length ${#NETLIFY_SITE_ID}"; fi
-          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then echo "❌ TOKEN MISSING"; else echo "✅ TOKEN present, length ${#NETLIFY_AUTH_TOKEN}"; fi
-        env:
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
       - name: Deploy to Netlify
-        run: npx netlify-cli deploy --prod --dir=dist --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN
+        uses: nwtgck/actions-netlify@v3.0
+        with:
+          publish-dir: ./dist
+          production-branch: main
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: "Deploy from GitHub Actions"
+          enable-pull-request-comment: false
+          enable-commit-comment: false
+          overwrites-pull-request-comment: false
         env:
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        timeout-minutes: 1
