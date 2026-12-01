@@ -22,3 +22,27 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# Dependencies - NEVER push
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+build/
+**/dist/
+
+# Env secrets - NEVER PUSH
+.env
+.env.local
+.env.development
+.env.production
+**/.env
+**/.env.local
+soweto-sneaker-store/src/.env
+
+# Logs / OS
+*.log
+.DS_Store
+.vscode/
