@@ -54,6 +54,13 @@ jobs:
           cache-dependency-path: soweto-sneaker-store/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Debug Netlify secrets (no values shown)
+        run: |
+          if [ -z "$NETLIFY_SITE_ID" ]; then echo "❌ SITE ID MISSING"; else echo "✅ SITE ID present, length ${#NETLIFY_SITE_ID}"; fi
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then echo "❌ TOKEN MISSING"; else echo "✅ TOKEN present, length ${#NETLIFY_AUTH_TOKEN}"; fi
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
       - name: Deploy to Netlify
         uses: nwtgck/actions-netlify@v3.0
         with:
